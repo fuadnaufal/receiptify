@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Music Receipt</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Panel Pencarian Lagu (Otomatis hilang saat dicetak) -->
+    <div class="search-panel no-print">
+        <h3>Cari & Tambah Lagu</h3>
+        <div class="search-box">
+            <input type="text" id="search-input" placeholder="Ketik judul lagu atau artis..." autocomplete="off">
+            <button id="btn-search">Cari</button>
+        </div>
+        <div id="search-results" class="search-results"></div>
+    </div>
+
+    <!-- Area Struk -->
+    <div class="receipt" id="receipt">
+        <div class="center">
+            <strong class="title">RECEIPTIFY</strong><br>
+            <span>CUSTOM PLAYLIST</span><br>
+            <span id="order-number">ORDER #0001</span><br>
+            <span id="date"></span>
+        </div>
+
+        <div class="divider"></div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th class="qty" align="left">QTY</th>
+                    <th class="item" align="left">ITEM</th>
+                    <th class="dur" align="right">AMT</th>
+                    <th class="action no-print"></th>
+                </tr>
+            </thead>
+            <tbody id="track-list">
+                <!-- Lagu yang dipilih akan masuk ke sini -->
+            </tbody>
+        </table>
+
+        <div class="divider"></div>
+
+        <table>
+            <tr>
+                <td><strong>ITEM COUNT:</strong></td>
+                <td align="right" id="total-count">0</td>
+            </tr>
+            <tr>
+                <td><strong>TOTAL:</strong></td>
+                <td align="right" id="total-time">0:00</td>
+            </tr>
+        </table>
+
+        <div class="divider"></div>
+
+        <div class="center footer">
+            <p>CARD #: **** **** **** 2026</p>
+            <p>AUTH CODE: 123456</p>
+            <p>CARDHOLDER: MUSIC LOVER</p>
+            <br>
+            <strong>THANK YOU FOR VISITING!</strong>
+        </div>
+    </div>
+
+    <!-- Tombol Cetak & Reset -->
+    <div class="controls no-print">
+        <button id="btn-clear" class="btn-secondary">Kosongkan</button>
+        <button id="btn-download" title="Simpan sebagai PNG" aria-label="Simpan PNG">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+        </button>
+        <button id="btn-print" title="Cetak Struk" aria-label="Cetak Struk">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+        </button>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

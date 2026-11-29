@@ -1,0 +1,296 @@
+body {
+    font-family: 'Courier New', Courier, monospace;
+    background-color: #e9ecef;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    margin: 0;
+}
+
+/* Panel Pencarian */
+.search-panel {
+    font-family: Arial, sans-serif;
+    background: #ffffff;
+    width: 100%;
+    max-width: 360px;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    box-sizing: border-box;
+}
+
+.search-panel h3 {
+    margin: 0 0 10px 0;
+    font-size: 15px;
+    color: #333;
+}
+
+.search-box {
+    display: flex;
+    gap: 6px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.search-results {
+    margin-top: 8px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+.result-item:hover {
+    background-color: #f8f9fa;
+}
+
+.result-info {
+    padding-right: 8px;
+}
+
+.result-info strong {
+    display: block;
+    color: #111;
+}
+
+.result-info span {
+    color: #666;
+    font-size: 12px;
+}
+
+.btn-add {
+    background-color: #1db954;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* Desain Kertas Struk */
+.receipt {
+    width: 58mm;
+    /* Ubah menjadi 80mm jika memakai printer thermal 80mm */
+    background-color: #ffffff;
+    padding: 12px 10px;
+    box-sizing: border-box;
+    color: #000000;
+    font-size: 11px;
+    line-height: 1.3;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.title {
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+.center {
+    text-align: center;
+}
+
+.divider {
+    border-top: 1px dashed #000000;
+    margin: 8px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    border-bottom: 1px dashed #000000;
+    padding-bottom: 4px;
+}
+
+td {
+    vertical-align: top;
+    padding: 4px 0;
+}
+
+.qty {
+    width: 14%;
+}
+
+.item {
+    width: 60%;
+    text-transform: uppercase;
+    padding-right: 4px;
+}
+
+.dur {
+    width: 20%;
+    text-align: right;
+}
+
+.action {
+    width: 6%;
+    text-align: right;
+}
+
+.btn-remove {
+    background: none;
+    border: none;
+    color: #dc3545;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0 2px;
+    font-size: 12px;
+}
+
+.footer p {
+    margin: 2px 0;
+}
+
+/* Tombol Bawah */
+.controls {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    background-color: #1db954;
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+}
+
+/* Pengaturan Khusus Printer */
+@media print {
+    body {
+        background: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .receipt {
+        width: 100%;
+        box-shadow: none;
+        padding: 0;
+    }
+
+    @page {
+        margin: 0;
+    }
+}
+
+/* Pengaturan khusus saat dicetak (Print / Save as PDF) */
+@page {
+    size: 80mm auto; /* Lebar standar kertas struk thermal 80mm, tinggi otomatis */
+    margin: 0;       /* Hilangkan margin bawaan browser */
+}
+
+@media print {
+    /* Sembunyikan elemen pencarian dan tombol */
+    .search-box,
+    .actions,
+    .no-print {
+        display: none !important;
+    }
+
+    html, body {
+        width: 80mm;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+    }
+
+    /* Kunci lebar container struk sesuai ukuran kertas 80mm */
+    .receipt,
+    #receipt,
+    .receipt-container {
+        width: 80mm !important;
+        max-width: 80mm !important;
+        margin: 0 auto !important;
+        padding: 6mm 4mm !important;
+        box-shadow: none !important;
+        border: none !important;
+        box-sizing: border-box !important;
+        font-size: 11px !important;
+    }
+
+    /* Pastikan tabel dan kolom durasi tidak terpotong ke samping */
+    table {
+        width: 100% !important;
+        table-layout: fixed !important;
+    }
+
+    td.qty {
+        width: 24px !important;
+    }
+
+    td.item {
+        word-wrap: break-word !important;
+        overflow-wrap: break-word !important;
+        padding-right: 4px !important;
+    }
+
+    td.dur {
+        width: 38px !important;
+        text-align: right !important;
+    }
+}
+
+#btn-download,
+#btn-print {
+    background-color: #1db954;
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    vertical-align: middle;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+#btn-download:hover,
+#btn-print:hover {
+    background-color: #179443;
+    transform: scale(1.05);
+}
+
+#btn-download:disabled,
+#btn-print:disabled {
+    background-color: #999;
+    cursor: not-allowed;
+    transform: none;
+}
